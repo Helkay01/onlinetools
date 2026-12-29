@@ -1,0 +1,2015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Free online PDF, image, text, QR code, developer and calculator tools. No registration required.">
+<title>Toolbox — Free Online Tools</title>
+
+<!-- Libraries for PDF and QR tools -->
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary:#5969ed;
+  --primary-light:#eef0ff;
+  --dark:#101827;
+  --text:#202c40;
+  --muted:#7c899b;
+  --border:#e9edf3;
+  --bg:#f7f9fc;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:white;
+}
+
+button,input,textarea,select {
+  font:inherit;
+}
+
+button {cursor:pointer}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* HEADER */
+
+.header {
+  height:72px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:white;
+  position:relative;
+  z-index:5;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:800 21px Manrope,sans-serif;
+  letter-spacing:-1px;
+}
+
+.logo-icon {
+  width:34px;
+  height:34px;
+  background:var(--primary);
+  color:white;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+}
+
+.logo span:last-child {
+  color:var(--primary);
+}
+
+.nav {
+  display:flex;
+  gap:30px;
+  color:#68768b;
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav a:hover {color:var(--primary)}
+
+.header-btn {
+  background:var(--primary-light);
+  color:var(--primary);
+  padding:11px 17px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* HERO */
+
+.hero {
+  background:var(--dark);
+  color:white;
+  padding:75px 8%;
+  min-height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+.hero-content {max-width:600px}
+
+.eyebrow {
+  color:#9ba8ff;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.hero h1 {
+  font:800 clamp(40px,5vw,64px)/1.12 Manrope,sans-serif;
+  letter-spacing:-3px;
+  margin:22px 0 18px;
+}
+
+.hero h1 span {color:#99a6ff}
+
+.hero p {
+  color:#abb6c9;
+  font-size:14px;
+  line-height:1.8;
+  max-width:470px;
+}
+
+.hero-button {
+  display:inline-block;
+  margin-top:28px;
+  background:var(--primary);
+  color:white;
+  padding:14px 22px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.hero-button:hover {background:#7180ff}
+
+.hero-points {
+  margin-top:22px;
+  display:flex;
+  gap:20px;
+  color:#aeb8c9;
+  font-size:10px;
+}
+
+.hero-art {
+  width:280px;
+  height:260px;
+  border:1px dashed #586481;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex-shrink:0;
+}
+
+.hero-circle {
+  width:140px;
+  height:140px;
+  background:#243251;
+  border:1px solid #53618c;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+
+.hero-circle strong {
+  font:800 20px Manrope;
+  letter-spacing:3px;
+}
+
+.hero-circle span {
+  font-size:28px;
+  color:#aab4ff;
+}
+
+.floating {
+  position:absolute;
+  background:white;
+  color:#25334a;
+  padding:13px 16px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:700;
+  box-shadow:0 10px 30px #0003;
+}
+
+.float-one {top:20px;left:-35px}
+.float-two {bottom:25px;right:-35px}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  max-width:1150px;
+  margin:auto;
+  padding:25px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.stat {
+  text-align:center;
+  border-right:1px solid var(--border);
+}
+
+.stat:last-child {border:0}
+
+.stat strong {
+  display:block;
+  font:800 20px Manrope;
+  color:var(--primary);
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* MAIN TOOLS */
+
+.main {
+  max-width:1150px;
+  margin:auto;
+  padding:75px 20px;
+}
+
+.section-top {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:30px;
+}
+
+.section-top h2 {
+  font:800 30px Manrope;
+  letter-spacing:-1px;
+  margin:10px 0;
+}
+
+.section-top p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.search-box {
+  width:260px;
+  height:44px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:0 14px;
+  outline:none;
+}
+
+.search-box:focus {
+  border-color:var(--primary);
+}
+
+.categories {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.category {
+  border:1px solid var(--border);
+  background:white;
+  color:#69768a;
+  padding:9px 15px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.category.active,
+.category:hover {
+  background:var(--primary-light);
+  color:var(--primary);
+  border-color:#dce0ff;
+}
+
+.tool-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.tool-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:19px;
+  min-height:155px;
+  background:white;
+  text-align:left;
+  transition:.2s;
+  position:relative;
+}
+
+.tool-card:hover {
+  border-color:#cbd1ff;
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #18294b10;
+}
+
+.tool-icon {
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:13px;
+}
+
+.purple {background:#f0edff;color:#805fe0}
+.orange {background:#fff1e5;color:#e38c39}
+.green {background:#e8f8f0;color:#36a67b}
+.blue {background:#eaf1ff;color:#5680d9}
+.pink {background:#fff0f5;color:#db6c95}
+.teal {background:#e8f7f8;color:#289da4}
+
+.tool-card h3 {
+  font:700 13px Manrope;
+  margin-bottom:6px;
+}
+
+.tool-card p {
+  font-size:10.5px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.tool-arrow {
+  position:absolute;
+  right:15px;
+  top:16px;
+  color:#aab4c2;
+}
+
+.no-results {
+  display:none;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* PRIVACY */
+
+.privacy {
+  max-width:1150px;
+  margin:0 auto 70px;
+  background:#f2f4ff;
+  border:1px solid #e7eaff;
+  border-radius:13px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.privacy-icon {
+  width:48px;
+  height:48px;
+  background:#e2e6ff;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--primary);
+  font-size:24px;
+}
+
+.privacy h3 {
+  font:700 16px Manrope;
+  margin-bottom:5px;
+}
+
+.privacy p {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-links {
+  display:flex;
+  gap:20px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:#101827b8;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  backdrop-filter:blur(4px);
+}
+
+.modal-overlay.open {display:flex}
+
+.modal {
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 20px 70px #0003;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 25px;
+  border-bottom:1px solid var(--border);
+}
+
+.modal-header small {
+  color:var(--primary);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.modal-header h2 {
+  font:800 22px Manrope;
+  margin-top:5px;
+}
+
+.close {
+  border:0;
+  background:#f0f2f6;
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  font-size:22px;
+  color:#66738a;
+}
+
+.modal-body {padding:25px}
+
+.field-group {margin-bottom:17px}
+
+.field-group label {
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:#536078;
+}
+
+.field,
+.textarea,
+.select {
+  width:100%;
+  border:1px solid #dfe5ed;
+  border-radius:8px;
+  padding:12px;
+  outline:none;
+  font-size:13px;
+  color:var(--text);
+  background:white;
+}
+
+.field:focus,
+.textarea:focus,
+.select:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #5969ed15;
+}
+
+.textarea {
+  min-height:145px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+.form-row {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.dropzone {
+  display:block;
+  padding:27px 15px;
+  text-align:center;
+  border:1.5px dashed #cbd3e1;
+  border-radius:10px;
+  background:#fafbfe;
+  cursor:pointer;
+  font-size:12px;
+  color:#758198;
+}
+
+.dropzone strong {
+  display:block;
+  color:#344158;
+  font-size:13px;
+  margin:6px;
+}
+
+.dropzone input {display:none}
+
+.action-row {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.action {
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:11px 16px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.action:hover {background:#4558df}
+
+.action.secondary {
+  background:#edf0f6;
+  color:#536078;
+}
+
+.result {
+  margin-top:15px;
+  padding:14px;
+  background:#f4f6fa;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.stats-row {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+
+.mini-stat {
+  background:#f4f6fa;
+  border-radius:8px;
+  padding:12px;
+}
+
+.mini-stat strong {
+  display:block;
+  font:800 20px Manrope;
+  color:var(--primary);
+}
+
+.mini-stat span {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.preview {
+  display:block;
+  max-width:100%;
+  max-height:260px;
+  margin:15px auto;
+  object-fit:contain;
+}
+
+.qr-output {
+  display:block;
+  margin:20px auto;
+  max-width:100%;
+}
+
+.toast {
+  position:fixed;
+  z-index:40;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#172238;
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  font-size:12px;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show {display:block}
+
+@media(max-width:850px) {
+  .tool-grid {grid-template-columns:repeat(3,1fr)}
+  .hero {padding:60px 6%}
+  .privacy {margin-left:20px;margin-right:20px}
+}
+
+@media(max-width:650px) {
+  .header {height:63px;padding:0 18px}
+  .nav {display:none}
+  .hero {
+    padding:50px 23px 35px;
+    display:block;
+  }
+  .hero h1 {font-size:43px;letter-spacing:-2px}
+  .hero p {font-size:13px}
+  .hero-art {
+    margin:40px auto 10px;
+    transform:scale(.85);
+  }
+  .stats {margin:0 15px}
+  .stat strong {font-size:17px}
+  .stat span {font-size:9px}
+  .main {padding:55px 18px}
+  .section-top {display:block}
+  .section-top h2 {font-size:25px}
+  .search-box {width:100%;margin-top:20px}
+  .categories {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:7px;
+  }
+  .category {white-space:nowrap}
+  .tool-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool-card {padding:14px;min-height:150px}
+  .tool-card h3 {font-size:12px}
+  .tool-card p {font-size:10px}
+  .privacy {padding:18px;margin-bottom:45px}
+  .privacy-icon {flex-shrink:0}
+  footer {padding:25px 20px}
+  .modal-overlay {padding:8px}
+  .modal {max-height:94vh}
+  .modal-header,.modal-body {padding:18px}
+}
+
+@media(max-width:360px) {
+  .tool-grid {grid-template-columns:1fr}
+  .hero h1 {font-size:37px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#" class="logo">
+    <div class="logo-icon">T</div>
+    Toolbox<span>.</span>
+  </a>
+
+  <nav class="nav">
+    <a href="#tools">All tools</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <a href="#tools" class="header-btn">Explore tools ↗</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">FREE ONLINE TOOLS · NO SIGN-UP</div>
+
+    <h1>
+      Get things done.<br>
+      <span>Right in your browser.</span>
+    </h1>
+
+    <p>
+      Simple and powerful tools for your everyday files and tasks.
+      Process documents, images, text and more without installing software.
+    </p>
+
+    <a href="#tools" class="hero-button">Explore all tools →</a>
+
+    <div class="hero-points">
+      <span>✓ No account needed</span>
+      <span>✓ Browser-based processing</span>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="hero-circle">
+      <span>✦</span>
+      <strong>TOOLS</strong>
+      <small>made simple</small>
+    </div>
+    <div class="floating float-one">📄 PDF Tools</div>
+    <div class="floating float-two">✓ Ready to use</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong>100%</strong>
+    <span>Browser-based tools</span>
+  </div>
+  <div class="stat">
+    <strong>0</strong>
+    <span>Files uploaded to our server</span>
+  </div>
+  <div class="stat">
+    <strong>24/7</strong>
+    <span>Available whenever you need</span>
+  </div>
+</section>
+
+<main class="main" id="tools">
+
+  <div class="section-top">
+    <div>
+      <div class="eyebrow" style="color:#5969ed">THE TOOLBOX</div>
+      <h2>What do you need to do?</h2>
+      <p>Choose a tool and get started in seconds.</p>
+    </div>
+
+    <input
+      type="search"
+      id="search"
+      class="search-box"
+      placeholder="⌕  Search tools..."
+      aria-label="Search tools"
+    >
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="all">All tools</button>
+    <button class="category" data-category="pdf">PDF</button>
+    <button class="category" data-category="image">Image</button>
+    <button class="category" data-category="text">Text</button>
+    <button class="category" data-category="developer">Developer</button>
+    <button class="category" data-category="qr">QR Code</button>
+    <button class="category" data-category="calculator">Calculators</button>
+  </div>
+
+  <div class="tool-grid" id="toolGrid">
+
+    <button class="tool-card" data-tool="merge" data-category="pdf" data-search="merge combine pdf">
+      <div class="tool-icon purple">▤</div>
+      <h3>Merge PDF</h3>
+      <p>Combine multiple PDF documents into one.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="split" data-category="pdf" data-search="split extract pdf pages">
+      <div class="tool-icon purple">⫶</div>
+      <h3>Split PDF</h3>
+      <p>Extract selected pages from a PDF.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="rotate" data-category="pdf" data-search="rotate pdf">
+      <div class="tool-icon purple">↻</div>
+      <h3>Rotate PDF</h3>
+      <p>Rotate all pages in your PDF.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="compress" data-category="image" data-search="compress image reduce size">
+      <div class="tool-icon orange">▧</div>
+      <h3>Image Compressor</h3>
+      <p>Reduce image file size directly in your browser.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="resize" data-category="image" data-search="resize image dimensions">
+      <div class="tool-icon orange">⤢</div>
+      <h3>Image Resizer</h3>
+      <p>Change image width and height.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="convert" data-category="image" data-search="convert image jpg png webp">
+      <div class="tool-icon orange">⇄</div>
+      <h3>Image Converter</h3>
+      <p>Convert images to PNG, JPEG or WebP.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="word" data-category="text" data-search="word character sentence counter">
+      <div class="tool-icon green">¶</div>
+      <h3>Word Counter</h3>
+      <p>Count words, characters and sentences.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="case" data-category="text" data-search="uppercase lowercase title case">
+      <div class="tool-icon green">Aa</div>
+      <h3>Case Converter</h3>
+      <p>Convert text to different letter cases.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="duplicates" data-category="text" data-search="remove duplicate lines">
+      <div class="tool-icon green">≡</div>
+      <h3>Duplicate Remover</h3>
+      <p>Remove duplicate lines from text.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="json" data-category="developer" data-search="json formatter validator minify">
+      <div class="tool-icon blue">{ }</div>
+      <h3>JSON Formatter</h3>
+      <p>Format, validate and minify JSON data.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="base64" data-category="developer" data-search="base64 encoder decoder">
+      <div class="tool-icon blue">64</div>
+      <h3>Base64 Converter</h3>
+      <p>Encode and decode Base64 text.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="url" data-category="developer" data-search="url encoder decoder">
+      <div class="tool-icon blue">％</div>
+      <h3>URL Encoder / Decoder</h3>
+      <p>Encode and decode URL components.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="qr" data-category="qr" data-search="qr code generator">
+      <div class="tool-icon pink">▦</div>
+      <h3>QR Code Generator</h3>
+      <p>Generate and download QR codes.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="age" data-category="calculator" data-search="age calculator birthday">
+      <div class="tool-icon teal">◷</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate age from date of birth.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="percentage" data-category="calculator" data-search="percentage calculator">
+      <div class="tool-icon teal">％</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages and changes.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="bmi" data-category="calculator" data-search="bmi body mass index">
+      <div class="tool-icon teal">⚖</div>
+      <h3>BMI Calculator</h3>
+      <p>Calculate body mass index.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="password" data-category="developer" data-search="password generator">
+      <div class="tool-icon blue">✳</div>
+      <h3>Password Generator</h3>
+      <p>Generate random passwords locally.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+    <button class="tool-card" data-tool="lorem" data-category="text" data-search="lorem ipsum text generator">
+      <div class="tool-icon green">文</div>
+      <h3>Lorem Ipsum Generator</h3>
+      <p>Generate placeholder text for designs.</p>
+      <span class="tool-arrow">↗</span>
+    </button>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+    No tools found. Try another search.
+  </div>
+
+</main>
+
+<section class="privacy" id="about">
+  <div class="privacy-icon">⌑</div>
+  <div>
+    <h3>Your files stay yours.</h3>
+    <p>
+      File processing is performed locally in your browser.
+      The tools on this website do not upload your selected files to our server.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="logo">
+    <div class="logo-icon">T</div>
+    Toolbox<span>.</span>
+  </a>
+
+  <div>Useful tools. Less hassle.</div>
+
+  <div class="footer-links">
+    <a href="#tools">Tools</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+
+  <small>© <span id="year"></span> Toolbox. All rights reserved.</small>
+</footer>
+
+<!-- TOOL MODAL -->
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+
+    <div class="modal-header">
+      <div>
+        <small id="modalCategory">TOOL</small>
+        <h2 id="modalTitle">Tool</h2>
+      </div>
+      <button class="close" id="closeModal">×</button>
+    </div>
+
+    <div class="modal-body" id="modalBody"></div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* BASIC HELPERS */
+
+const $ = selector => document.querySelector(selector);
+
+const modal = $("#modal");
+const modalBody = $("#modalBody");
+
+$("#year").textContent = new Date().getFullYear();
+
+function notify(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function selectedFile(id) {
+  return $("#" + id)?.files?.[0] || null;
+}
+
+function field(label, html) {
+  return `
+    <div class="field-group">
+      <label>${label}</label>
+      ${html}
+    </div>
+  `;
+}
+
+function textArea(id, placeholder="Enter or paste your text here...") {
+  return `<textarea class="textarea" id="${id}" placeholder="${placeholder}"></textarea>`;
+}
+
+function fileInput(id, accept, multiple=false) {
+  return `
+    <label class="dropzone" for="${id}">
+      ＋
+      <strong>Choose ${multiple ? "files" : "a file"}</strong>
+      Select ${multiple ? "your files" : "your file"} from your device
+      <input id="${id}" type="file" accept="${accept}" ${multiple ? "multiple" : ""}>
+    </label>
+    <div class="file-note" style="font-size:10px;color:#8994a4;margin-top:8px">
+      Files are processed in your browser.
+    </div>
+  `;
+}
+
+function action(label, name, secondary=false) {
+  return `
+    <button class="action ${secondary ? "secondary" : ""}" data-action="${name}">
+      ${label}
+    </button>
+  `;
+}
+
+function resultBox(id, text="Your result will appear here.") {
+  return `<div class="result" id="${id}">${text}</div>`;
+}
+
+/* MODAL */
+
+function openTool(title, category, html) {
+  $("#modalTitle").textContent = title;
+  $("#modalCategory").textContent = category.toUpperCase();
+  modalBody.innerHTML = html;
+
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  const imageInput = $("#imageFile");
+
+  if (imageInput) {
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+
+      if (!file) return;
+
+      const image = $("#imagePreview");
+
+      if (image) {
+        image.src = URL.createObjectURL(file);
+        image.style.display = "block";
+      }
+    });
+  }
+
+  const quality = $("#quality");
+
+  if (quality) {
+    quality.addEventListener("input", () => {
+      $("#qualityValue").textContent = quality.value + "%";
+    });
+  }
+
+  if ($("#textInput") && title === "Word Counter") {
+    $("#textInput").addEventListener("input", updateWordCounter);
+  }
+}
+
+function closeTool() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+$("#closeModal").addEventListener("click", closeTool);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeTool();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeTool();
+});
+
+/* TOOL DEFINITIONS */
+
+const tools = {
+
+  merge: {
+    name:"Merge PDF",
+    category:"PDF",
+    html:() => `
+      ${fileInput("pdfFiles",".pdf",true)}
+      <p style="font-size:11px;color:#78849a;margin-top:12px">
+        Select at least two PDF files. Files will be merged in the order selected.
+      </p>
+      <div class="action-row">
+        ${action("Merge PDFs","merge")}
+      </div>
+      ${resultBox("pdfResult")}
+    `
+  },
+
+  split: {
+    name:"Split PDF",
+    category:"PDF",
+    html:() => `
+      ${fileInput("pdfFile",".pdf")}
+      <div class="form-row">
+        ${field("First page",`<input class="field" id="startPage" type="number" min="1" value="1">`)}
+        ${field("Last page",`<input class="field" id="endPage" type="number" min="1" value="1">`)}
+      </div>
+      <div class="action-row">
+        ${action("Extract pages","split")}
+      </div>
+      ${resultBox("pdfResult")}
+    `
+  },
+
+  rotate: {
+    name:"Rotate PDF",
+    category:"PDF",
+    html:() => `
+      ${fileInput("pdfFile",".pdf")}
+      ${field("Rotation",`
+        <select class="select" id="rotation">
+          <option value="90">90 degrees clockwise</option>
+          <option value="180">180 degrees</option>
+          <option value="270">270 degrees clockwise</option>
+        </select>
+      `)}
+      <div class="action-row">
+        ${action("Rotate and download","rotate")}
+      </div>
+      ${resultBox("pdfResult")}
+    `
+  },
+
+  compress: {
+    name:"Image Compressor",
+    category:"Image",
+    html:() => `
+      ${fileInput("imageFile","image/*")}
+      <img id="imagePreview" class="preview" style="display:none">
+      <div class="field-group">
+        <label>Image quality: <span id="qualityValue">75%</span></label>
+        <input id="quality" type="range" min="10" max="100" value="75" style="width:100%">
+      </div>
+      <div class="action-row">
+        ${action("Compress image","compress-image")}
+      </div>
+      ${resultBox("imageResult")}
+    `
+  },
+
+  resize: {
+    name:"Image Resizer",
+    category:"Image",
+    html:() => `
+      ${fileInput("imageFile","image/*")}
+      <img id="imagePreview" class="preview" style="display:none">
+      <div class="form-row">
+        ${field("Width (pixels)",`<input class="field" id="imgWidth" type="number" min="1" placeholder="Width">`)}
+        ${field("Height (pixels)",`<input class="field" id="imgHeight" type="number" min="1" placeholder="Height">`)}
+      </div>
+      <label style="font-size:11px">
+        <input id="keepRatio" type="checkbox" checked>
+        Keep aspect ratio
+      </label>
+      <div class="action-row">
+        ${action("Resize image","resize-image")}
+      </div>
+      ${resultBox("imageResult")}
+    `
+  },
+
+  convert: {
+    name:"Image Converter",
+    category:"Image",
+    html:() => `
+      ${fileInput("imageFile","image/*")}
+      <img id="imagePreview" class="preview" style="display:none">
+      ${field("Convert to",`
+        <select class="select" id="imgFormat">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      `)}
+      <div class="action-row">
+        ${action("Convert image","convert-image")}
+      </div>
+      ${resultBox("imageResult")}
+    `
+  },
+
+  word: {
+    name:"Word Counter",
+    category:"Text",
+    html:() => `
+      ${textArea("textInput")}
+      <div class="stats-row">
+        <div class="mini-stat"><strong id="words">0</strong><span>Words</span></div>
+        <div class="mini-stat"><strong id="characters">0</strong><span>Characters</span></div>
+        <div class="mini-stat"><strong id="sentences">0</strong><span>Sentences</span></div>
+      </div>
+      ${resultBox("readingTime","Estimated reading time: 0 minutes")}
+    `
+  },
+
+  case: {
+    name:"Case Converter",
+    category:"Text",
+    html:() => `
+      ${textArea("textInput")}
+      <div class="action-row">
+        ${action("UPPERCASE","upper",true)}
+        ${action("lowercase","lower",true)}
+        ${action("Title Case","titlecase",true)}
+        ${action("Sentence Case","sentence",true)}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  duplicates: {
+    name:"Duplicate Remover",
+    category:"Text",
+    html:() => `
+      ${textArea("textInput")}
+      <div class="action-row">
+        ${action("Remove duplicates","dedupe")}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  json: {
+    name:"JSON Formatter",
+    category:"Developer",
+    html:() => `
+      ${textArea("textInput","Paste your JSON data here...")}
+      <div class="action-row">
+        ${action("Format JSON","json-format")}
+        ${action("Minify JSON","json-minify",true)}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  base64: {
+    name:"Base64 Converter",
+    category:"Developer",
+    html:() => `
+      ${textArea("textInput")}
+      <div class="action-row">
+        ${action("Encode","b64-encode")}
+        ${action("Decode","b64-decode",true)}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  url: {
+    name:"URL Encoder / Decoder",
+    category:"Developer",
+    html:() => `
+      ${textArea("textInput")}
+      <div class="action-row">
+        ${action("Encode URL","url-encode")}
+        ${action("Decode URL","url-decode",true)}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  qr: {
+    name:"QR Code Generator",
+    category:"QR Code",
+    html:() => `
+      ${field("Text or URL",`<input class="field" id="qrText" placeholder="https://example.com">`)}
+      ${field("QR code size",`
+        <select class="select" id="qrSize">
+          <option value="200">200 × 200</option>
+          <option value="300">300 × 300</option>
+          <option value="400">400 × 400</option>
+          <option value="500">500 × 500</option>
+        </select>
+      `)}
+      <div class="action-row">
+        ${action("Generate QR code","qr-generate")}
+      </div>
+      <div id="qrResult"></div>
+    `
+  },
+
+  age: {
+    name:"Age Calculator",
+    category:"Calculator",
+    html:() => `
+      ${field("Date of birth",`
+        <input class="field" type="date" id="birthDate" max="${new Date().toISOString().slice(0,10)}">
+      `)}
+      <div class="action-row">
+        ${action("Calculate age","age-calc")}
+      </div>
+      ${resultBox("calcResult")}
+    `
+  },
+
+  percentage: {
+    name:"Percentage Calculator",
+    category:"Calculator",
+    html:() => `
+      <div class="form-row">
+        ${field("Percentage (%)",`<input class="field" id="percent" type="number" placeholder="15">`)}
+        ${field("Value",`<input class="field" id="percentValue" type="number" placeholder="200">`)}
+      </div>
+      <div class="action-row">
+        ${action("Calculate","percentage-calc")}
+      </div>
+      ${resultBox("calcResult")}
+
+      <hr style="border:0;border-top:1px solid #e9edf3;margin:22px 0">
+
+      <h3 style="font-size:13px;margin-bottom:15px">Percentage change</h3>
+
+      <div class="form-row">
+        ${field("Original value",`<input class="field" id="oldValue" type="number">`)}
+        ${field("New value",`<input class="field" id="newValue" type="number">`)}
+      </div>
+      <div class="action-row">
+        ${action("Calculate change","change-calc")}
+      </div>
+      ${resultBox("changeResult")}
+    `
+  },
+
+  bmi: {
+    name:"BMI Calculator",
+    category:"Calculator",
+    html:() => `
+      <div class="form-row">
+        ${field("Weight (kg)",`<input class="field" id="weight" type="number" min="1" placeholder="70">`)}
+        ${field("Height (cm)",`<input class="field" id="height" type="number" min="1" placeholder="175">`)}
+      </div>
+      <div class="action-row">
+        ${action("Calculate BMI","bmi-calc")}
+      </div>
+      ${resultBox("calcResult")}
+      <p style="font-size:10px;color:#8994a4;margin-top:10px">
+        BMI is a screening measure and not a medical diagnosis.
+      </p>
+    `
+  },
+
+  password: {
+    name:"Password Generator",
+    category:"Developer",
+    html:() => `
+      <div class="form-row">
+        ${field("Password length",`<input class="field" id="passLength" type="number" min="8" max="128" value="20">`)}
+        ${field("Quantity",`<input class="field" id="passQuantity" type="number" min="1" max="10" value="1">`)}
+      </div>
+      <div class="field-group">
+        <label><input type="checkbox" id="passUpper" checked> Uppercase letters</label>
+        <label><input type="checkbox" id="passLower" checked> Lowercase letters</label>
+        <label><input type="checkbox" id="passNumbers" checked> Numbers</label>
+        <label><input type="checkbox" id="passSymbols" checked> Symbols</label>
+      </div>
+      <div class="action-row">
+        ${action("Generate password","password-gen")}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  },
+
+  lorem: {
+    name:"Lorem Ipsum Generator",
+    category:"Text",
+    html:() => `
+      ${field("Number of paragraphs",`<input class="field" id="loremCount" type="number" min="1" max="20" value="3">`)}
+      <div class="action-row">
+        ${action("Generate text","lorem-gen")}
+        ${action("Copy result","copy",true)}
+      </div>
+      ${resultBox("textResult")}
+    `
+  }
+
+};
+
+/* TOOL OPENING */
+
+$("#toolGrid").addEventListener("click", event => {
+  const card = event.target.closest("[data-tool]");
+
+  if (!card) return;
+
+  const tool = tools[card.dataset.tool];
+
+  if (tool) openTool(tool.name,tool.category,tool.html());
+});
+
+/* SEARCH AND CATEGORIES */
+
+function filterTools() {
+  const query = $("#search").value.toLowerCase().trim();
+  const category = $(".category.active").dataset.category;
+
+  let count = 0;
+
+  document.querySelectorAll(".tool-card").forEach(card => {
+    const matchesCategory =
+      category === "all" || card.dataset.category === category;
+
+    const matchesSearch =
+      !query ||
+      (card.dataset.search + " " + card.innerText)
+      .toLowerCase()
+      .includes(query);
+
+    card.hidden = !(matchesCategory && matchesSearch);
+
+    if (!card.hidden) count++;
+  });
+
+  $("#noResults").style.display = count ? "none" : "block";
+}
+
+$("#search").addEventListener("input",filterTools);
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    filterTools();
+  });
+});
+
+/* PDF TOOLS */
+
+async function processPDF(operation) {
+  if (!window.PDFLib) {
+    notify("PDF library is loading. Check your internet connection.");
+    return;
+  }
+
+  try {
+    const {PDFDocument,degrees} = PDFLib;
+
+    if (operation === "merge") {
+      const files = $("#pdfFiles").files;
+
+      if (files.length < 2) {
+        throw Error("Select at least two PDF files.");
+      }
+
+      const output = await PDFDocument.create();
+
+      for (const file of files) {
+        const doc = await PDFDocument.load(await file.arrayBuffer());
+        const pages = await output.copyPages(doc,doc.getPageIndices());
+
+        pages.forEach(page => output.addPage(page));
+      }
+
+      const bytes = await output.save();
+
+      downloadBlob(
+        new Blob([bytes],{type:"application/pdf"}),
+        "merged.pdf"
+      );
+    }
+
+    else {
+      const file = selectedFile("pdfFile");
+
+      if (!file) throw Error("Choose a PDF file first.");
+
+      const doc = await PDFDocument.load(await file.arrayBuffer());
+
+      if (operation === "split") {
+        const start = Number($("#startPage").value);
+        const end = Number($("#endPage").value);
+
+        if (
+          !Number.isInteger(start) ||
+          !Number.isInteger(end) ||
+          start < 1 ||
+          end < start ||
+          end > doc.getPageCount()
+        ) {
+          throw Error("Enter a valid page range.");
+        }
+
+        const output = await PDFDocument.create();
+
+        const indexes = Array.from(
+          {length:end-start+1},
+          (_,i) => start-1+i
+        );
+
+        const pages = await output.copyPages(doc,indexes);
+
+        pages.forEach(page => output.addPage(page));
+
+        downloadBlob(
+          new Blob([await output.save()],{type:"application/pdf"}),
+          "extracted-pages.pdf"
+        );
+      }
+
+      else if (operation === "rotate") {
+        const rotation = Number($("#rotation").value);
+
+        doc.getPages().forEach(page => {
+          const current = page.getRotation().angle;
+          page.setRotation(degrees((current+rotation)%360));
+        });
+
+        downloadBlob(
+          new Blob([await doc.save()],{type:"application/pdf"}),
+          "rotated.pdf"
+        );
+      }
+    }
+
+    $("#pdfResult").textContent = "✓ Finished. Your download should begin automatically.";
+
+  } catch(error) {
+    $("#pdfResult").textContent = "Error: " + error.message;
+  }
+}
+
+/* IMAGE TOOLS */
+
+async function processImage(operation) {
+  const file = selectedFile("imageFile");
+
+  if (!file) {
+    notify("Choose an image first.");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    notify("Please choose a valid image.");
+    return;
+  }
+
+  try {
+    const bitmap = await createImageBitmap(file);
+
+    let width = bitmap.width;
+    let height = bitmap.height;
+
+    if (operation === "resize-image") {
+      const inputWidth = Number($("#imgWidth").value);
+      const inputHeight = Number($("#imgHeight").value);
+
+      if (inputWidth) width = inputWidth;
+      if (inputHeight) height = inputHeight;
+
+      if ($("#keepRatio").checked) {
+        if (inputWidth && !inputHeight) {
+          height = Math.round(inputWidth*bitmap.height/bitmap.width);
+        }
+
+        if (inputHeight && !inputWidth) {
+          width = Math.round(inputHeight*bitmap.width/bitmap.height);
+        }
+      }
+
+      if (
+        width < 1 || height < 1 ||
+        width > 12000 || height > 12000
+      ) {
+        throw Error("Image dimensions must be between 1 and 12,000 pixels.");
+      }
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+
+    let mime = "image/jpeg";
+    let quality = 0.85;
+
+    if (operation === "convert-image") {
+      mime = $("#imgFormat").value;
+    }
+
+    if (operation === "compress-image") {
+      quality = Number($("#quality").value)/100;
+    }
+
+    if (mime === "image/jpeg") {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0,0,width,height);
+    }
+
+    ctx.drawImage(bitmap,0,0,width,height);
+    bitmap.close();
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve,mime,quality);
+    });
+
+    if (!blob) throw Error("Image conversion failed.");
+
+    const extension = {
+      "image/png":"png",
+      "image/jpeg":"jpg",
+      "image/webp":"webp"
+    }[mime];
+
+    downloadBlob(
+      blob,
+      "processed-image."+extension
+    );
+
+    $("#imageResult").textContent =
+      `✓ Complete. ${width} × ${height}px. Output: ${(blob.size/1024).toFixed(1)} KB.`;
+
+  } catch(error) {
+    $("#imageResult").textContent = "Error: " + error.message;
+  }
+}
+
+/* WORD COUNTER */
+
+function updateWordCounter() {
+  const text = $("#textInput").value;
+
+  const words = text.trim()
+    ? text.trim().split(/\s+/).length
+    : 0;
+
+  const characters = text.length;
+
+  const sentences = text.trim()
+    ? (text.match(/[.!?]+(?=\s|$)/g)||[]).length
+    : 0;
+
+  $("#words").textContent = words;
+  $("#characters").textContent = characters;
+  $("#sentences").textContent = sentences;
+
+  $("#readingTime").textContent =
+    "Estimated reading time: " +
+    (words ? Math.max(1,Math.ceil(words/200)) : 0) +
+    " minutes";
+}
+
+/* TEXT RESULT */
+
+function setTextResult(value) {
+  const result = $("#textResult");
+
+  result.textContent = value;
+  result.dataset.value = value;
+}
+
+async function copyResult() {
+  const value =
+    $("#textResult")?.dataset.value ||
+    $("#textResult")?.textContent ||
+    "";
+
+  if (!value) {
+    notify("Nothing to copy.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(value);
+    notify("Copied to clipboard.");
+  } catch {
+    notify("Clipboard access is unavailable in this browser.");
+  }
+}
+
+/* TOOL ACTIONS */
+
+async function runAction(name) {
+  try {
+
+    switch(name) {
+
+      case "merge":
+      case "split":
+      case "rotate":
+        await processPDF(name);
+        break;
+
+      case "compress-image":
+      case "resize-image":
+      case "convert-image":
+        await processImage(name);
+        break;
+
+      case "upper":
+        setTextResult($("#textInput").value.toUpperCase());
+        break;
+
+      case "lower":
+        setTextResult($("#textInput").value.toLowerCase());
+        break;
+
+      case "titlecase":
+        setTextResult(
+          $("#textInput").value
+          .toLowerCase()
+          .replace(/\b\w/g,c=>c.toUpperCase())
+        );
+        break;
+
+      case "sentence":
+        setTextResult(
+          $("#textInput").value
+          .toLowerCase()
+          .replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase())
+        );
+        break;
+
+      case "dedupe": {
+        const lines = $("#textInput").value.split(/\r?\n/);
+        const unique = [...new Set(lines)];
+
+        setTextResult(unique.join("\n"));
+
+        notify((lines.length-unique.length)+" duplicate lines removed.");
+        break;
+      }
+
+      case "json-format": {
+        const parsed = JSON.parse($("#textInput").value);
+        setTextResult(JSON.stringify(parsed,null,2));
+        notify("Valid JSON.");
+        break;
+      }
+
+      case "json-minify": {
+        const parsed = JSON.parse($("#textInput").value);
+        setTextResult(JSON.stringify(parsed));
+        notify("JSON minified.");
+        break;
+      }
+
+      case "b64-encode":
+        setTextResult(
+          btoa(unescape(encodeURIComponent($("#textInput").value)))
+        );
+        break;
+
+      case "b64-decode":
+        setTextResult(
+          decodeURIComponent(escape(atob($("#textInput").value.trim())))
+        );
+        break;
+
+      case "url-encode":
+        setTextResult(encodeURIComponent($("#textInput").value));
+        break;
+
+      case "url-decode":
+        setTextResult(decodeURIComponent($("#textInput").value));
+        break;
+
+      case "copy":
+        await copyResult();
+        break;
+
+      case "qr-generate": {
+        const value = $("#qrText").value.trim();
+
+        if (!value) throw Error("Enter text or a URL.");
+
+        if (!window.QRCode) {
+          throw Error("QR library is loading. Try again shortly.");
+        }
+
+        const canvas = document.createElement("canvas");
+
+        await QRCode.toCanvas(canvas,value,{
+          width:Number($("#qrSize").value),
+          margin:2,
+          errorCorrectionLevel:"M"
+        });
+
+        const result = $("#qrResult");
+        result.innerHTML = "";
+
+        canvas.className = "qr-output";
+        result.appendChild(canvas);
+
+        const link = document.createElement("a");
+
+        link.className = "action";
+        link.textContent = "Download QR code";
+        link.href = canvas.toDataURL("image/png");
+        link.download = "qrcode.png";
+        link.style.display = "inline-block";
+
+        result.appendChild(link);
+
+        break;
+      }
+
+      case "age-calc": {
+        const value = $("#birthDate").value;
+
+        if (!value) throw Error("Select your date of birth.");
+
+        const birth = new Date(value+"T00:00:00");
+        const today = new Date();
+
+        if (birth > today) throw Error("Date cannot be in the future.");
+
+        let years = today.getFullYear()-birth.getFullYear();
+        let months = today.getMonth()-birth.getMonth();
+        let days = today.getDate()-birth.getDate();
+
+        if (days < 0) {
+          months--;
+          days += new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+          ).getDate();
+        }
+
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        $("#calcResult").textContent =
+          `Your age is ${years} years, ${months} months and ${days} days.`;
+
+        break;
+      }
+
+      case "percentage-calc": {
+        const p = Number($("#percent").value);
+        const v = Number($("#percentValue").value);
+
+        if ($("#percent").value==="" || $("#percentValue").value==="") {
+          throw Error("Enter both values.");
+        }
+
+        $("#calcResult").textContent =
+          `${p}% of ${v} = ${(p/100*v).toLocaleString()}`;
+
+        break;
+      }
+
+      case "change-calc": {
+        const oldValue = Number($("#oldValue").value);
+        const newValue = Number($("#newValue").value);
+
+        if (
+          $("#oldValue").value==="" ||
+          $("#newValue").value==="" ||
+          oldValue===0
+        ) {
+          throw Error("Enter both values. Original value cannot be zero.");
+        }
+
+        const change =
+          ((newValue-oldValue)/Math.abs(oldValue))*100;
+
+        $("#changeResult").textContent =
+          `${change>=0?"Increase":"Decrease"}: ${Math.abs(change).toFixed(2)}%`;
+
+        break;
+      }
+
+      case "bmi-calc": {
+        const weight = Number($("#weight").value);
+        const height = Number($("#height").value)/100;
+
+        if (weight<=0 || height<=0) {
+          throw Error("Enter valid weight and height.");
+        }
+
+        const bmi = weight/(height*height);
+
+        let category;
+
+        if (bmi<18.5) category="Below the commonly used adult reference range";
+        else if (bmi<25) category="Within the commonly used adult reference range";
+        else if (bmi<30) category="Above the commonly used adult reference range";
+        else category="High BMI range";
+
+        $("#calcResult").textContent =
+          `Your BMI is ${bmi.toFixed(1)}. ${category}.`;
+
+        break;
+      }
+
+      case "password-gen": {
+        const length = Number($("#passLength").value);
+        const quantity = Number($("#passQuantity").value);
+
+        if (length<8 || length>128 || quantity<1 || quantity>10) {
+          throw Error("Length must be 8–128 and quantity 1–10.");
+        }
+
+        let chars = "";
+
+        if ($("#passUpper").checked) chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        if ($("#passLower").checked) chars+="abcdefghijklmnopqrstuvwxyz";
+        if ($("#passNumbers").checked) chars+="0123456789";
+        if ($("#passSymbols").checked) chars+="!@#$%^&*()-_=+[]{};:,.?";
+
+        if (!chars) throw Error("Select at least one character type.");
+
+        const passwords = [];
+
+        for (let i=0;i<quantity;i++) {
+          const bytes = new Uint32Array(length);
+          crypto.getRandomValues(bytes);
+
+          passwords.push(
+            Array.from(bytes,x=>chars[x%chars.length]).join("")
+          );
+        }
+
+        setTextResult(passwords.join("\n"));
+        break;
+      }
+
+      case "lorem-gen": {
+        const count = Number($("#loremCount").value);
+
+        if (count<1 || count>20) {
+          throw Error("Choose between 1 and 20 paragraphs.");
+        }
+
+        const words = (
+          "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat"
+        ).split(" ");
+
+        const paragraphs = [];
+
+        for (let i=0;i<count;i++) {
+          const paragraph = [];
+
+          for (let j=0;j<65;j++) {
+            paragraph.push(words[(i*7+j)%words.length]);
+          }
+
+          paragraphs.push(paragraph.join(" ")+".");
+        }
+
+        setTextResult(paragraphs.join("\n\n"));
+        break;
+      }
+
+    }
+
+  } catch(error) {
+    notify(error.message || "Something went wrong.");
+  }
+}
+
+/* ACTION BUTTON LISTENER */
+
+modalBody.addEventListener("click",event => {
+  const button = event.target.closest("[data-action]");
+
+  if (!button) return;
+
+  runAction(button.dataset.action);
+});
+
+</script>
+</body>
+</html>
